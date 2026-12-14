@@ -1,0 +1,46 @@
+.sockets { display: flex; flex-direction: column; gap: 0.75rem; padding: 0.5rem; min-height: 100%; }
+.sockets fieldset.card { margin: 0; }
+.sockets .hint { margin: 0.25rem 0; }
+
+.sockets .socket-dropzone { border: 2px dashed var(--color-border-light-primary, #999); border-radius: 4px; padding: 0.75rem; text-align: center; opacity: 0.8; margin-bottom: 0.5rem; }
+.sockets .socket-dropzone.hover { border-color: var(--color-warm-2, #c9593f); background: rgb(0 0 0 / 5%); opacity: 1; }
+
+.sockets .socket-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.sockets .socket-entry { border: 1px solid rgb(0 0 0 / 20%); border-radius: 4px; padding: 0.25rem 0.5rem; }
+.sockets .socket-entry.dormant { opacity: 0.5; }
+.sockets .socket-entry.missing { border-color: var(--color-level-error, #b22); }
+.sockets .socket-head { display: flex; align-items: center; gap: 0.5rem; }
+.sockets .socket-head img { width: 28px; height: 28px; border: none; flex: 0 0 auto; }
+.sockets .socket-head .name { flex: 1; font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sockets .socket-head .badge { font-size: var(--font-size-11, 11px); opacity: 0.8; }
+.sockets .socket-fields { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.25rem 0.75rem; margin-top: 0.25rem; }
+.sockets .socket-fields label { display: flex; flex-direction: column; font-size: var(--font-size-12, 12px); }
+.sockets .socket-fields label.inline { flex-direction: row; align-items: center; gap: 0.25rem; }
+
+.sockets .socket-checks { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.sockets .socket-check { display: inline-flex; align-items: center; gap: 0.25rem; }
+.sockets .socket-check input.limit { width: 3.5rem; }
+.sockets .form-group.stacked { flex-direction: column; align-items: stretch; }
+
+.sockets .socket-tier { display: flex; gap: 0.5rem; align-items: flex-end; margin-bottom: 0.25rem; opacity: 0.7; }
+.sockets .socket-tier.reached { opacity: 1; border-left: 3px solid var(--color-warm-2, #c9593f); padding-left: 4px; }
+.sockets .socket-tier label { display: flex; flex-direction: column; font-size: var(--font-size-12, 12px); }
+.sockets .socket-tier label.grow { flex: 1; }
+.sockets .socket-tier input[type="number"] { width: 4rem; }
+
+.sockets .augment-list { list-style: none; margin: 0 0 0.5rem; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.sockets .augment { border: 1px solid rgb(0 0 0 / 20%); border-radius: 4px; padding: 0.25rem 0.5rem; }
+.sockets .augment-head { display: flex; align-items: center; gap: 0.5rem; }
+.sockets .augment-head strong { flex: 1; }
+.sockets .augment-head .badge { font-size: var(--font-size-11, 11px); opacity: 0.7; }
+.sockets .augment p { margin: 0.25rem 0; }
+.sockets .augment-meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: var(--font-size-12, 12px); opacity: 0.75; }
+.sockets .augment.innate { border-style: dashed; }
+
+/* Grip tag on the equip button of inventory rows */
+.socket-equip { position: relative; }
+.socket-equip .grip-tag { position: absolute; right: -2px; bottom: -3px; font-size: 9px; font-weight: bold; line-height: 1; pointer-events: none; }
+.socket-hand-menu { position: fixed; z-index: 10000; display: flex; flex-direction: column; min-width: 8rem; padding: 2px;
+  background: var(--color-cool-5, #222); border: 1px solid var(--color-border-dark, #000); border-radius: 4px; box-shadow: 0 2px 8px rgb(0 0 0 / 50%); }
+.socket-hand-menu button { text-align: left; padding: 0.25rem 0.5rem; margin: 1px 0; }
+.socket-hand-menu button.current { font-weight: bold; }

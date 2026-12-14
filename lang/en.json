@@ -1,0 +1,116 @@
+{
+  "SOCKETS": {
+    "SheetLabel": "Socketed Weapon Sheet",
+    "Tab": "Sockets",
+    "Enable": "Can store items",
+    "EnableHint": "Lets this weapon hold other items and borrow their bonuses, activities and charges. The weapon must be on an actor.",
+    "Stored": {
+      "Title": "Stored Items",
+      "Drop": "Drag an item here to store it",
+      "Missing": "Item no longer on this actor",
+      "Dormant": "Dormant (over capacity)",
+      "Enabled": "Active",
+      "Remove": "Remove from weapon",
+      "Attack": "Attack bonus (greatest wins)",
+      "Damage": "Damage bonus (greatest wins)",
+      "Extra": "Extra damage (greatest per type)",
+      "ExtraType": "Extra damage type",
+      "Activities": "Grant its activities (bonus actions, spells, charges)",
+      "Pool": "Pool its charges",
+      "Pooled": "{count} charges pooled from stored items. They recover on this weapon's own recovery schedule."
+    },
+    "Filters": {
+      "Title": "Capacity & Filters",
+      "Capacity": "Base capacity",
+      "Types": "Accepted item types",
+      "TypesHint": "None ticked accepts any type. The number beside a type caps how many of that type can be stored.",
+      "Limit": "Maximum of this type",
+      "Rarities": "Accepted rarities",
+      "Magical": "Magical items only",
+      "Include": "Name must match",
+      "Exclude": "Name must not match",
+      "RegexHint": "Regular expressions, case-insensitive. Leave blank for no restriction."
+    },
+    "Progress": {
+      "Title": "Progressive Unlocks",
+      "Hint": "Each tier unlocks at a progress value, adding socket slots and optionally granting a feature (drop-in UUID) to the actor.",
+      "Source": "Progress source",
+      "manual": "Manual counter",
+      "level": "Actor level",
+      "prof": "Proficiency bonus",
+      "At": "Unlocks at",
+      "Slots": "Extra slots",
+      "Label": "Name",
+      "Feature": "Granted feature (drop an item here)",
+      "Add": "Add Tier",
+      "Delete": "Delete tier"
+    },
+    "Refuse": {
+      "Message": "{item} cannot be stored: {reason}",
+      "NotOwned": "The weapon must belong to an actor.",
+      "Self": "A weapon cannot store itself.",
+      "InOther": "It is already stored in another item.",
+      "Already": "It is already stored here.",
+      "Type": "Item type not accepted.",
+      "Rarity": "Rarity not accepted.",
+      "Magical": "Only magical items are accepted.",
+      "Include": "The name does not match the allowed pattern.",
+      "Exclude": "The name matches an excluded pattern.",
+      "TypeLimit": "The limit for this item type is reached.",
+      "Full": "No free slots."
+    },
+    "Warn": {
+      "NotEnabled": "Enable item storage on this weapon first.",
+      "MissingFeature": "Could not find the feature {uuid}."
+    },
+    "Effect": {
+      "Name": "Socketed Bonuses"
+    },
+    "Augment": {
+      "Title": "Augments",
+      "Hint": "Augments can only be applied to non-magical weapons. A weapon takes as many augments as it allows or requires hands to wield. A craftsman applies one for the base price; a player pays half the base price in materials and an hour of downtime, and must pass the skill check. On a failure the materials are lost, and on a natural 1 the weapon is destroyed. Augments marked Built in come with the base weapon and use no slot.",
+      "Add": "Add augment",
+      "AddButton": "Add",
+      "Remove": "Remove augment",
+      "SlotOverride": "Augment slots (blank = by hands)",
+      "Ignore": "Ignore restrictions (GM)",
+      "IgnoreHint": "Lets any augment be added to this item, regardless of its restriction text.",
+      "SpikeAttack": "Spiked Attack {n}",
+      "Category": {
+        "melee": "Melee",
+        "ranged": "Ranged",
+        "exclusive": "Exclusive",
+        "shield": "Shield"
+      },
+      "Refuse": {
+        "Message": "{augment} cannot be added: {reason}",
+        "Host": "This item cannot take augments.",
+        "Magical": "Augments can only be applied to non-magical items.",
+        "Slots": "No free augment slots.",
+        "Duplicate": "This augment is already applied.",
+        "Kind": "It does not fit this kind of item.",
+        "Restricted": "This item does not meet its restriction."
+      },
+      "Innate": "Built in"
+    },
+    "Hands": {
+      "Title": "Hands",
+      "Held": "Held in",
+      "none": "Not held",
+      "main": "Main hand",
+      "off": "Off hand",
+      "both": "Both hands",
+      "Hint": "Holding an item equips it and puts down anything in the same hand. Shields go in the off hand, two-handed weapons need both hands, and an off-hand weapon must be light (unless the wielder has Dual Wielder). Attack modes follow the grip.",
+      "Refuse": {
+        "Message": "{item} cannot be held in {grip}: {reason}",
+        "NotHoldable": "Only weapons and shields can be held.",
+        "ShieldOff": "Shields are held in the off hand.",
+        "NeedsBoth": "It is a two-handed weapon and needs both hands.",
+        "NoBoth": "Only two-handed and versatile weapons use both hands.",
+        "TwoHandedPair": "A two-handed weapon cannot be used for two-weapon fighting.",
+        "NotLight": "Two-weapon fighting needs light weapons in both hands.",
+        "AugmentedBoth": "With two augments applied it is too unwieldy for one hand and needs both hands."
+      }
+    }
+  }
+}

@@ -1,0 +1,248 @@
+<div class="sockets" data-host-uuid="{{ sockets.hostUuid }}">
+    {{#if hands.holdable}}
+    {{!-- Hands --}}
+    <fieldset class="card socket-hands">
+        <legend>{{ localize "SOCKETS.Hands.Title" }}</legend>
+        {{#if hands.owned}}
+        <div class="form-group">
+            <label>{{ localize "SOCKETS.Hands.Held" }}</label>
+            <div class="form-fields">
+                <select data-grip-select>
+                    {{ selectOptions hands.options selected=hands.grip localize=true }}
+                </select>
+            </div>
+            <p class="hint">{{ localize "SOCKETS.Hands.Hint" }}</p>
+        </div>
+        {{else}}
+        <p class="hint">{{ localize "SOCKETS.Refuse.NotOwned" }}</p>
+        {{/if}}
+    </fieldset>
+    {{/if}}
+
+    {{#if augments.kind}}
+    {{!-- Augments --}}
+    <fieldset class="card socket-augments">
+        <legend>{{ localize "SOCKETS.Augment.Title" }} ({{ augments.used }} / {{ augments.slots }})</legend>
+        <p class="hint">{{ localize "SOCKETS.Augment.Hint" }}</p>
+        {{#if augments.magical}}<p class="hint">{{ localize "SOCKETS.Augment.Refuse.Magical" }}</p>{{/if}}
+
+        <ul class="augment-list">
+            {{#each augments.innate}}
+            <li class="augment innate">
+                <div class="augment-head">
+                    <strong>{{ name }}</strong>
+                    <span class="badge">{{ localize "SOCKETS.Augment.Innate" }}</span>
+                </div>
+                <p>{{ text }}</p>
+            </li>
+            {{/each}}
+            {{#each augments.current}}
+            <li class="augment" data-augment-id="{{ id }}">
+                <div class="augment-head">
+                    <strong>{{ name }}</strong>
+                    <span class="badge">{{ category }}</span>
+                    <button type="button" class="icon fa-solid fa-xmark" data-socket-action="removeAugment"
+                            aria-label="{{ localize 'SOCKETS.Augment.Remove' }}"></button>
+                </div>
+                <p>{{ text }}</p>
+                <p class="augment-meta">
+                    {{#if restriction}}<span>{{ restriction }}</span>{{/if}}
+                    {{#if dc}}<span>{{ tool }} DC {{ dc }}</span>{{/if}}
+                    {{#if price}}<span>{{ price }}</span>{{/if}}
+                </p>
+            </li>
+            {{/each}}
+        </ul>
+
+        {{#unless augments.full}}
+        <div class="form-group">
+            <label>{{ localize "SOCKETS.Augment.Add" }}</label>
+            <div class="form-fields">
+                <select data-augment-select>
+                    {{#each augments.available}}
+                    <option value="{{ key }}" {{#if disabled}}disabled{{/if}}>{{ category }}: {{ name }}{{#if note}} — {{ note }}{{/if}}</option>
+                    {{/each}}
+                </select>
+                <button type="button" data-socket-action="addAugment"><i class="fa-solid fa-plus"></i> {{ localize "SOCKETS.Augment.AddButton" }}</button>
+            </div>
+        </div>
+        {{/unless}}
+
+        {{#if augments.isGM}}
+        <div class="form-group">
+            <label>{{ localize "SOCKETS.Augment.SlotOverride" }}</label>
+            <div class="form-fields">
+                <input type="number" min="0" step="1" data-field="flags.{{ moduleId }}.augmentSlots" value="{{ augments.override }}" placeholder="{{ augments.slots }}">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>{{ localize "SOCKETS.Augment.Ignore" }}</label>
+            <div class="form-fields">
+                <input type="checkbox" data-field="flags.{{ moduleId }}.ignoreRestrictions" {{ checked augments.ignore }}>
+            </div>
+            <p class="hint">{{ localize "SOCKETS.Augment.IgnoreHint" }}</p>
+        </div>
+        {{/if}}
+    </fieldset>
+    {{/if}}
+
+    {{#if sockets.canStore}}
+    <div class="form-group">
+        <label>{{ localize "SOCKETS.Enable" }}</label>
+        <div class="form-fields">
+            <input type="checkbox" data-field="flags.{{ moduleId }}.enabled" {{ checked sockets.enabled }}>
+        </div>
+        <p class="hint">{{ localize "SOCKETS.EnableHint" }}</p>
+    </div>
+
+    {{#if sockets.enabled}}
+
+    {{!-- Stored items --}}
+    <fieldset class="card">
+        <legend>{{ localize "SOCKETS.Stored.Title" }} ({{ sockets.used }} / {{ sockets.total }})</legend>
+        {{#if sockets.pooled}}<p class="hint">{{ localize "SOCKETS.Stored.Pooled" count=sockets.pooled }}</p>{{/if}}
+
+        {{#if sockets.owned}}
+        <div class="socket-dropzone">{{ localize "SOCKETS.Stored.Drop" }}</div>
+        {{else}}
+        <p class="hint">{{ localize "SOCKETS.Refuse.NotOwned" }}</p>
+        {{/if}}
+
+        <ul class="socket-list">
+            {{#each sockets.stored}}
+            <li class="socket-entry {{#if dormant}}dormant{{/if}} {{#if missing}}missing{{/if}}" data-item-id="{{ id }}">
+                <div class="socket-head">
+                    {{#if item}}<img src="{{ item.img }}" alt="">{{/if}}
+                    <span class="name">{{#if item}}{{ item.name }}{{else}}{{ localize "SOCKETS.Stored.Missing" }}{{/if}}</span>
+                    {{#if dormant}}<span class="badge">{{ localize "SOCKETS.Stored.Dormant" }}</span>{{/if}}
+                    <label class="toggle" data-tooltip="SOCKETS.Stored.Enabled">
+                        <input type="checkbox" data-field="flags.{{ @root.moduleId }}.stored.{{ id }}.enabled" {{ checked enabled }}>
+                    </label>
+                    <button type="button" class="icon fa-solid fa-xmark" data-socket-action="remove"
+                            aria-label="{{ localize 'SOCKETS.Stored.Remove' }}"></button>
+                </div>
+                <div class="socket-fields">
+                    <label>{{ localize "SOCKETS.Stored.Attack" }}
+                        <input type="text" data-field="flags.{{ @root.moduleId }}.stored.{{ id }}.attack" value="{{ attack }}"
+                               placeholder="{{ fallback }}">
+                    </label>
+                    <label>{{ localize "SOCKETS.Stored.Damage" }}
+                        <input type="text" data-field="flags.{{ @root.moduleId }}.stored.{{ id }}.damage" value="{{ damage }}"
+                               placeholder="{{ fallback }}">
+                    </label>
+                    <label>{{ localize "SOCKETS.Stored.Extra" }}
+                        <input type="text" data-field="flags.{{ @root.moduleId }}.stored.{{ id }}.extra" value="{{ extra }}"
+                               placeholder="1d6">
+                    </label>
+                    <label>{{ localize "SOCKETS.Stored.ExtraType" }}
+                        <select data-field="flags.{{ @root.moduleId }}.stored.{{ id }}.extraType">
+                            {{ selectOptions @root.sockets.damageTypes selected=extraType blank="—" }}
+                        </select>
+                    </label>
+                    <label class="inline">
+                        <input type="checkbox" data-field="flags.{{ @root.moduleId }}.stored.{{ id }}.pool" {{ checked pool }}>
+                        {{ localize "SOCKETS.Stored.Pool" }}{{#if charges}} ({{ charges }}){{/if}}
+                    </label>
+                    <label class="inline">
+                        <input type="checkbox" data-field="flags.{{ @root.moduleId }}.stored.{{ id }}.activities" {{ checked activities }}>
+                        {{ localize "SOCKETS.Stored.Activities" }}
+                    </label>
+                </div>
+            </li>
+            {{/each}}
+        </ul>
+    </fieldset>
+
+    {{!-- Capacity and filters --}}
+    <fieldset class="card">
+        <legend>{{ localize "SOCKETS.Filters.Title" }}</legend>
+        <div class="form-group">
+            <label>{{ localize "SOCKETS.Filters.Capacity" }}</label>
+            <div class="form-fields">
+                <input type="number" min="0" step="1" data-field="flags.{{ moduleId }}.capacity" value="{{ sockets.base }}">
+            </div>
+        </div>
+
+        <div class="form-group stacked">
+            <label>{{ localize "SOCKETS.Filters.Types" }}</label>
+            <div class="socket-checks">
+                {{#each sockets.filters.types}}
+                <span class="socket-check">
+                    <label><input type="checkbox" data-field="flags.{{ @root.moduleId }}.filters.types.{{ key }}" {{ checked checked }}> {{ localize label }}</label>
+                    <input type="number" min="0" step="1" class="limit" value="{{ limit }}" placeholder="∞"
+                           data-field="flags.{{ @root.moduleId }}.filters.limits.{{ key }}" data-tooltip="SOCKETS.Filters.Limit">
+                </span>
+                {{/each}}
+            </div>
+            <p class="hint">{{ localize "SOCKETS.Filters.TypesHint" }}</p>
+        </div>
+
+        <div class="form-group stacked">
+            <label>{{ localize "SOCKETS.Filters.Rarities" }}</label>
+            <div class="socket-checks">
+                {{#each sockets.filters.rarities}}
+                <label class="socket-check"><input type="checkbox" data-field="flags.{{ @root.moduleId }}.filters.rarities.{{ key }}" {{ checked checked }}> {{ label }}</label>
+                {{/each}}
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>{{ localize "SOCKETS.Filters.Magical" }}</label>
+            <div class="form-fields">
+                <input type="checkbox" data-field="flags.{{ moduleId }}.filters.magical" {{ checked sockets.filters.magical }}>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>{{ localize "SOCKETS.Filters.Include" }}</label>
+            <div class="form-fields">
+                <input type="text" data-field="flags.{{ moduleId }}.filters.include" value="{{ sockets.filters.include }}" placeholder="gem|rune">
+            </div>
+            <p class="hint">{{ localize "SOCKETS.Filters.RegexHint" }}</p>
+        </div>
+        <div class="form-group">
+            <label>{{ localize "SOCKETS.Filters.Exclude" }}</label>
+            <div class="form-fields">
+                <input type="text" data-field="flags.{{ moduleId }}.filters.exclude" value="{{ sockets.filters.exclude }}">
+            </div>
+        </div>
+    </fieldset>
+
+    {{!-- Progression --}}
+    <fieldset class="card">
+        <legend>{{ localize "SOCKETS.Progress.Title" }}</legend>
+        <p class="hint">{{ localize "SOCKETS.Progress.Hint" }}</p>
+        <div class="form-group">
+            <label>{{ localize "SOCKETS.Progress.Source" }}</label>
+            <div class="form-fields">
+                <select data-field="flags.{{ moduleId }}.progress.source">
+                    {{ selectOptions sockets.progress.sources selected=sockets.progress.source localize=true }}
+                </select>
+                {{#if sockets.progress.manual}}
+                <input type="number" step="1" data-field="flags.{{ moduleId }}.progress.value" value="{{ sockets.progress.value }}">
+                {{else}}
+                <span class="current">{{ sockets.progress.current }}</span>
+                {{/if}}
+            </div>
+        </div>
+
+        {{#each sockets.tiers}}
+        <div class="socket-tier {{#if reached}}reached{{/if}}" data-tier-id="{{ id }}">
+            <label>{{ localize "SOCKETS.Progress.At" }}
+                <input type="number" step="1" data-field="flags.{{ @root.moduleId }}.tiers.{{ id }}.at" value="{{ at }}"></label>
+            <label>{{ localize "SOCKETS.Progress.Slots" }}
+                <input type="number" step="1" min="0" data-field="flags.{{ @root.moduleId }}.tiers.{{ id }}.slots" value="{{ slots }}"></label>
+            <label class="grow">{{ localize "SOCKETS.Progress.Label" }}
+                <input type="text" data-field="flags.{{ @root.moduleId }}.tiers.{{ id }}.label" value="{{ label }}"></label>
+            <label class="grow">{{ localize "SOCKETS.Progress.Feature" }}
+                <input type="text" class="tier-feature" data-field="flags.{{ @root.moduleId }}.tiers.{{ id }}.feature" value="{{ feature }}"
+                       placeholder="Compendium.… or Item.…"></label>
+            <button type="button" class="icon fa-solid fa-trash" data-socket-action="deleteTier"
+                    aria-label="{{ localize 'SOCKETS.Progress.Delete' }}"></button>
+        </div>
+        {{/each}}
+        <button type="button" data-socket-action="addTier"><i class="fa-solid fa-plus"></i> {{ localize "SOCKETS.Progress.Add" }}</button>
+    </fieldset>
+
+    {{/if}}
+    {{/if}}
+</div>
